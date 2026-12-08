@@ -1,14 +1,21 @@
 {
-  "crons": [
-    {
-      "path": "/api/cron/refresh",
-      "schedule": "0 * * * *"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "nextjs"
+    },
+    "proxy": {
+      "root": "proxy",
+      "runtime": "container"
     }
-  ],
+  },
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/"
+      "destination": {
+        "service": "app"
+      }
     }
   ]
 }
