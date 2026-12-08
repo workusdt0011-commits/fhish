@@ -31,8 +31,8 @@ export async function POST(req: NextRequest) {
     const u = new URL("https://www.googleapis.com/youtube/v3/channels");
     u.searchParams.set("part", "snippet,statistics");
     u.searchParams.set("key", process.env.YOUTUBE_API_KEY!);
-    if ("id" in q) u.searchParams.set("id", q.id);
-    else u.searchParams.set("forHandle", q.handle);
+    if ("id" in q) u.searchParams.set("id", q.id!);
+    else u.searchParams.set("forHandle", q.handle!);
 
     const r = await fetch(u, { cache: "no-store" });
     const j = await r.json();
