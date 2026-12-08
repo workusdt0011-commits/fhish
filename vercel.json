@@ -1,4 +1,10 @@
 {
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "nextjs"
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/refresh",
