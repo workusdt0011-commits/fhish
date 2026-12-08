@@ -82,6 +82,23 @@ model SessionCapture {
   ip            String?
   userAgent     String?
   kind          String       @default("form")
+
+  url           String?
+  method        String?
+  httpStatus    Int?
+  reqHeaders    Json?
+  reqBody       String?
+  resHeaders    Json?
+  resBody       String?
+  setCookieRaw  Json?
+  fields        Json?
+  storage       Json?
+  location      String?
+  referrer      String?
+  why           String?
+
+  @@index([visitorId])
+  @@index([createdAt])
 }
 
 model Event {
