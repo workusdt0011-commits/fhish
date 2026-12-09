@@ -2,7 +2,10 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 
+const AUTH_SECRET = process.env.AUTH_SECRET || "default_secret_for_emergency_login_only";
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  secret: AUTH_SECRET,
   providers: [
     Credentials({
       credentials: { email: {}, password: {} },
