@@ -8,17 +8,28 @@ import { Turnstile } from "@/components/turnstile";
 const COUNTRIES = [
   ["US", "United States"],
   ["GB", "United Kingdom"],
-  ["DE", "Germany"],
   ["IN", "India"],
+  ["JP", "Japan"],
+  ["KR", "South Korea"],
+  ["SG", "Singapore"],
+  ["MY", "Malaysia"],
+  ["TH", "Thailand"],
+  ["VN", "Vietnam"],
+  ["PH", "Philippines"],
+  ["ID", "Indonesia"],
+  ["AE", "United Arab Emirates"],
+  ["SA", "Saudi Arabia"],
+  ["DE", "Germany"],
   ["CA", "Canada"],
   ["AU", "Australia"],
   ["FR", "France"],
   ["NL", "Netherlands"],
-  ["SE", "Sweden"],
   ["BR", "Brazil"]
 ];
 
-const CODES = ["+1", "+44", "+49", "+91", "+61", "+33", "+31", "+46", "+55"];
+const CODES = [
+  "+1", "+44", "+91", "+81", "+82", "+65", "+60", "+66", "+84", "+63", "+62", "+971", "+966", "+49", "+61", "+33", "+31", "+55"
+];
 
 type Channel = {
   channelId: string;

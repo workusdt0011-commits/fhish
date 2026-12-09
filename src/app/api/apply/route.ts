@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { limit } from "@/lib/ratelimit";
 import { getSetting } from "@/lib/settings";
+import { sendApplicationReceived } from "@/lib/mail";
 
 const schema = z.object({
   firstName: z.string().min(1),
@@ -76,6 +77,13 @@ export async function POST(req: NextRequest) {
       events: { create: { type: "applied" } }
     }
   });
+
+  // Send "Application Received" email immediately
+  try {
+    await sendApplicationReceived(app.email!, app.firstName, app.orderNumber!);
+  } catch (e) {
+    console.error("Failed to send application received email:", e);
+  }
 
   const res = NextResponse.json({ id: app.id });
   res.cookies.set("returning_visitor", "1", {
