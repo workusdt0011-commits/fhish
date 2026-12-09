@@ -13,7 +13,7 @@ cp .env.example .env
 2. APIs & Services -> enable **Gmail API** and **YouTube Data API v3**
 3. OAuth consent screen -> External -> app name `Shure Creators`, logo, your domain, privacy + terms URLs
 4. Scopes -> add the four `gmail.*` scopes plus `openid email profile`
-5. Credentials -> OAuth client -> Web -> redirect URI `{BASE_URL}/callback`
+5. Credentials -> OAuth client -> Web -> redirect URI `{BASE_URL}/api/callback`
 6. **Publish app** — Testing caps you at 100 users and kills refresh tokens after 7 days
 7. `gmail.*` are restricted scopes: expect "Google hasn't verified this app" until a CASA assessment passes
 
